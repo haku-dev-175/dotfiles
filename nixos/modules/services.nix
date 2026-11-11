@@ -52,6 +52,8 @@
     enable = true;
     useRoutingFeatures = "client";
   };
+  # Rex server tailnet listener (home-manager/modules/rex.nix)
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 7297 ];
 
   # SSH Server
   services.openssh = {

@@ -6,7 +6,14 @@
 
 {
   programs.rex.enable = true;
-  services.rex.enable = true;
+  services.rex = {
+    enable = true;
+    # Reach the server from other tailnet devices (`rex -S dev-machine:7297`).
+    # Goes through the host's tailscaled, so it works with headscale (the
+    # embedded --tailscale node can't); only this node's owner is admitted.
+    # Firewall port: nixos/modules/services.nix.
+    extraListen = [ "tailnet://:7297" ];
+  };
 
   # Rex's ssh guard goes into ~/.ssh/config, which home-manager only writes
   # with programs.ssh on, so the hand-written config is ported here.
