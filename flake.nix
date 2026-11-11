@@ -44,6 +44,7 @@
         gitUserEmail = localConfig.gitUserEmail or "haku.dev@outlook.com";
         extraFishInit = localConfig.extraFishInit or "";
         gitUrlRewrites = localConfig.gitUrlRewrites or { };
+        wtJj = localConfig.wtJj or false;
       };
     in
     {

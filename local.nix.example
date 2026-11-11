@@ -22,6 +22,9 @@
   #   "git@github-personal:hyb175/" = "git@github.com:hyb175/";
   # };
 
+  # wt: in jj repos, `wt new` makes a jj workspace instead of a git worktree.
+  wtJj = false;
+
   # Path to a CA bundle this machine's tooling must trust, e.g. one installed
   # by corporate MDM. Re-exported to every shell (macOS). null to skip.
   caBundle = null;

@@ -10,6 +10,7 @@
     ./modules/development.nix
     ./modules/anthropic-cli.nix
     ./modules/agent-fleet.nix
+    ./modules/wt.nix
     ./modules/ghostty.nix
   ];
 
