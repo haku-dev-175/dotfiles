@@ -11,6 +11,10 @@
   # Networking
   networking.hostName = localConfig.hostname;
   networking.firewall.allowedUDPPorts = [ 41641 ];  # Tailscale
+  # Canopy budget app on LAN. NOTE: the API has no auth — anyone on the local
+  # network can read/write all financial data. Acceptable for a trusted home
+  # LAN; Tailscale remains the path from off-network.
+  networking.firewall.allowedTCPPorts = [ 8765 ];
 
   # Timezone & Locale
   time.timeZone = "America/Los_Angeles";
