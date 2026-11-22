@@ -55,6 +55,7 @@
 
       # AI coding agents
       opencode
+      pi-coding-agent
 
       # Additional tools
       gnutls openssl libfido2 krb5 qrencode
