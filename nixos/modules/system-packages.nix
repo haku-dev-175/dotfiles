@@ -28,6 +28,7 @@
     # System tools
     pciutils
     usbutils
-    bubblewrap  # sandbox used by codex (Linux only; macOS uses Seatbelt)
+    bubblewrap  # sandbox used by codex and parley (Linux only; macOS uses Seatbelt)
+    passt       # pasta: network namespace for parley's sandboxed agents
   ];
 }
