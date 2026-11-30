@@ -40,17 +40,14 @@ git clone <repo-url> ~/Projects/dotfiles
 cd ~/Projects/dotfiles
 ```
 
-Edit `local.nix` with your machine-specific values (hostname, username, paths):
+Create `local.nix` with your machine-specific values (hostname, username, paths). It is gitignored:
 
 ```bash
+cp local.nix.example local.nix
 $EDITOR local.nix
 ```
 
-Then tell git to ignore your local changes so they don't get committed:
-
-```bash
-git update-index --skip-worktree local.nix
-```
+Build with `--flake path:.#<target>` (not `.#<target>`): a plain `.` is read through git and can't see the gitignored `local.nix`.
 
 ### NixOS
 
@@ -64,7 +61,7 @@ sudo nixos-generate-config --show-hardware-config > nixos/hardware-configuration
 
 ```bash
 git add -A
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --flake path:.#nixos
 ```
 
 ### NixOS on WSL
@@ -73,7 +70,7 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ```bash
 git add -A
-sudo nixos-rebuild switch --flake .#nixos-wsl
+sudo nixos-rebuild switch --flake path:.#nixos-wsl
 ```
 
 ### macOS (nix-darwin)
@@ -82,13 +79,13 @@ sudo nixos-rebuild switch --flake .#nixos-wsl
 
 ```bash
 git add -A
-nix run nix-darwin -- switch --flake .#mac
+nix run nix-darwin -- switch --flake path:.#mac
 ```
 
 2. Subsequent rebuilds:
 
 ```bash
-darwin-rebuild switch --flake .#mac
+darwin-rebuild switch --flake path:.#mac
 ```
 
 Homebrew casks are applied automatically during `darwin-rebuild`. No separate `brew bundle` needed.
@@ -99,18 +96,18 @@ Homebrew casks are applied automatically during `darwin-rebuild`. No separate `b
 
 ```bash
 git add -A
-nix run home-manager/master -- switch --flake .#wsl
+nix run home-manager/master -- switch --flake path:.#wsl
 ```
 
 2. Subsequent rebuilds:
 
 ```bash
-home-manager switch --flake .#wsl
+home-manager switch --flake path:.#wsl
 ```
 
 ## Per-machine customization
 
-All machine-specific values live in `local.nix`. Edit it per machine and run `git update-index --skip-worktree local.nix` to prevent accidental commits:
+All machine-specific values live in `local.nix` (gitignored, created from `local.nix.example`):
 
 ```nix
 {
@@ -159,10 +156,10 @@ cd ~/Projects/dotfiles
 nix flake update
 
 # Then rebuild for your platform
-sudo nixos-rebuild switch --flake .#nixos        # NixOS (bare metal)
-sudo nixos-rebuild switch --flake .#nixos-wsl    # NixOS on WSL
-darwin-rebuild switch --flake .#mac              # macOS
-home-manager switch --flake .#wsl                # WSL (home-manager only)
+sudo nixos-rebuild switch --flake path:.#nixos        # NixOS (bare metal)
+sudo nixos-rebuild switch --flake path:.#nixos-wsl    # NixOS on WSL
+darwin-rebuild switch --flake path:.#mac              # macOS
+home-manager switch --flake path:.#wsl                # WSL (home-manager only)
 ```
 
 Update Neovim plugins separately:
@@ -177,7 +174,7 @@ Update Neovim plugins separately:
 dotfiles/
 ├── flake.nix                    # Entry point — defines nixos, nixos-wsl, mac, wsl targets
 ├── flake.lock
-├── local.nix                    # Machine-specific overrides (edit per machine)
+├── local.nix                    # Machine-specific overrides (gitignored)
 ├── local.nix.example            # Documented template showing all options
 ├── overlays/
 │   └── pnpm.nix                 # pnpm pinned to an exact version
@@ -256,7 +253,7 @@ nix-collect-garbage -d        # macOS/WSL
 sudo nixos-rebuild switch --rollback          # NixOS
 darwin-rebuild switch --rollback               # macOS
 home-manager generations                       # WSL — list, then:
-home-manager switch --flake .#wsl --switch-generation <n>
+home-manager switch --flake path:.#wsl --switch-generation <n>
 
 # Check store size
 du -sh /nix/store
@@ -266,16 +263,9 @@ du -sh /nix/store
 
 **"path not tracked by git"** — Flakes require files to be staged: `git add -A`
 
+**`local.nix` missing** — Create it from `local.nix.example` and build with `--flake path:.#<target>`.
+
 **Package not found** — Search nixpkgs: `nix search nixpkgs <name>`
 
 **Service won't start (NixOS)** — Check logs: `journalctl -u <service> -f`
 
-**`git pull` conflicts with `local.nix`** — If upstream changes `local.nix`, you'll need to temporarily undo skip-worktree, stash your changes, pull, then restore:
-
-```bash
-git update-index --no-skip-worktree local.nix
-git stash
-git pull
-git stash pop
-git update-index --skip-worktree local.nix
-```

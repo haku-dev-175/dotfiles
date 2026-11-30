@@ -34,7 +34,9 @@
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, nixos-wsl, rex, ... }@inputs:
     let
-      localConfig = import ./local.nix;
+      localConfig =
+        if builtins.pathExists ./local.nix then import ./local.nix
+        else throw "local.nix not found: copy local.nix.example to local.nix and build with --flake path:.#<target>";
 
       machineConfig = {
         username = localConfig.username;
