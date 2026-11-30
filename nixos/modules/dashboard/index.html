@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dev Machine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dev">
+    <meta name="theme-color" content="#1a1a2e">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+        .container { max-width: 420px; margin: 0 auto; width: 100%; }
+        h1 { font-size: 1.6em; text-align: center; margin-bottom: 0.2em; }
+        .subtitle { color: #666; text-align: center; font-size: 0.8em; margin-bottom: 0.3em; }
+        .net-info { color: #444; text-align: center; font-size: 0.7em; margin-bottom: 1.5em; font-family: 'SF Mono', 'Fira Code', monospace; letter-spacing: 0.02em; }
+        h2 { font-size: 0.85em; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin: 1.5em 0 0.8em; }
+        .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .app { display: flex; flex-direction: column; align-items: center; padding: 1.2em 0.8em; background: #16213e; border: 1px solid transparent; border-radius: 14px; color: #e0e0e0; text-decoration: none; transition: background 0.2s, transform 0.1s, border-color 0.2s; cursor: pointer; }
+        .app:hover { background: #1a2744; border-color: #2a3f6a; }
+        .app:active { transform: scale(0.96); background: #0f3460; }
+        .emoji { font-size: 2em; margin-bottom: 0.3em; }
+        .label { font-size: 0.85em; font-weight: 500; }
+        .status { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 1.5em; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .status-text { font-size: 0.7em; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖥️ Dev Machine</h1>
+        <p class="subtitle">Private Network</p>
+        <p class="net-info">100.64.0.1 · dev-machine</p>
+
+        <h2>Apps</h2>
+        <div class="apps">
+            <a href="//100.64.0.1:8765" class="app">
+                <span class="emoji">💰</span>
+                <span class="label">Budget</span>
+            </a>
+            <a href="//100.64.0.1:8787" class="app">
+                <span class="emoji">🧊</span>
+                <span class="label">Little Fridge</span>
+            </a>
+            <a href="//100.64.0.1:8888" class="app">
+                <span class="emoji">📊</span>
+                <span class="label">Trading</span>
+            </a>
+            <a href="//100.64.0.1:8000" class="app">
+                <span class="emoji">🤖</span>
+                <span class="label">Agno Trader</span>
+            </a>
+            <a href="//100.64.0.1:9001" class="app">
+                <span class="emoji">🦉</span>
+                <span class="label">Sessions</span>
+            </a>
+            <a href="//100.64.0.1:8050" class="app">
+                <span class="emoji">💼</span>
+                <span class="label">Portfolio</span>
+            </a>
+            <a href="//100.64.0.1:8060" class="app">
+                <span class="emoji">🤖</span>
+                <span class="label">Polybot</span>
+            </a>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            <span class="status-text">Tailscale connected</span>
+        </div>
+    </div>
+</body>
+</html>

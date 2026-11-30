@@ -52,8 +52,54 @@
     enable = true;
     useRoutingFeatures = "client";
   };
-  # Rex server tailnet listener (home-manager/modules/rex.nix)
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 7297 ];
+  # Tailnet-only ports: rex server (home-manager/modules/rex.nix), Caddy HTTPS
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 7297 443 ];
+
+  # Caddy. HTTPS names use Let's Encrypt via Cloudflare DNS-01 and resolve only
+  # through headscale extra_records; token in /var/lib/caddy/dns.env (not in repo).
+  # Port-only sites aren't in the LAN firewall, so they're reachable on the tailnet only.
+  services.caddy = {
+    enable = true;
+    package = pkgs.caddy.withPlugins {
+      plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
+      hash = "sha256-dQvk6ezY6TQ1J7PjhCXnThF/SqVgPwBO8/RXzHCY+js=";
+    };
+    environmentFile = "/var/lib/caddy/dns.env";
+    virtualHosts."nod.yingbai.me".extraConfig = ''
+      tls {
+        dns cloudflare {env.DNS_API_TOKEN}
+        resolvers 1.1.1.1
+      }
+      reverse_proxy 127.0.0.1:4310
+    '';
+    # App launcher page
+    virtualHosts.":9000".extraConfig = ''
+      root * ${./dashboard}
+      file_server
+    '';
+    # OpenClaw gateways + terminal relay
+    virtualHosts.":9100".extraConfig = ''
+      handle_path /vesper/* {
+        reverse_proxy localhost:18789
+      }
+      handle_path /venny/* {
+        reverse_proxy localhost:19789
+      }
+      handle_path /terminal/* {
+        reverse_proxy localhost:9102
+      }
+      handle /health {
+        respond "ok" 200
+      }
+      handle {
+        respond "OpenClaw API Proxy" 200
+      }
+    '';
+    # aios-server only binds loopback by design (--host choices are 127.0.0.1/::1)
+    virtualHosts.":9200".extraConfig = ''
+      reverse_proxy 127.0.0.1:9201
+    '';
+  };
 
   # SSH Server
   services.openssh = {
